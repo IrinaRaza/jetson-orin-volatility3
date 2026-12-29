@@ -1,0 +1,33 @@
+# camera-video: camera capture and video analytics (Argus, GStreamer, DeepStream, V4L2).
+#
+# Extends "generic"; the rules below are tried first, so their finer roles win over generic's
+# CAMERA_VIDEO.  File patterns mark mapped media and model files as FILE_MATCH.
+#
+# Schema: see generic.toml.
+
+schema = 1
+name = "camera-video"
+description = "generic + camera service, video pipelines, media tools; media and TensorRT/ONNX files"
+extends = "generic"
+
+[file_match]
+suffix = [".mp4", ".mkv", ".mov", ".avi", ".h264", ".h265", ".264", ".265",
+          ".engine", ".plan", ".onnx", ".etlt", ".caffemodel", ".uff"]
+
+[[role]]
+role = "CAMERA_SERVICE"          # libargus daemon: owns the CSI camera buffers
+comm = ["nvargus-daemon"]
+
+[[role]]
+role = "VIDEO_PIPELINE"
+comm = ["gst-launch-1.0", "gst-play-1.0", "nvgstcapture-1.", "nvgstplayer-1.0"]
+comm_prefix = ["deepstream"]
+
+[[role]]
+role = "VIDEO_PIPELINE"          # Python pipelines (DeepStream bindings, jetson-utils)
+comm_prefix = ["python"]
+cmdline = ["deepstream", "pyds", "jetson_utils", "jetson.utils", "gst-launch"]
+
+[[role]]
+role = "MEDIA_TOOL"
+comm = ["ffmpeg", "ffprobe", "v4l2-ctl", "media-ctl"]

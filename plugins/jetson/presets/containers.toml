@@ -1,0 +1,22 @@
+# containers: container runtimes and the processes they run.
+#
+# Extends "generic"; the rules below are tried first, so every descendant of a container shim is
+# CONTAINER_PROCESS whatever its name (a containerised inference server included).  A foreign
+# mount namespace alone is not used: systemd services with private mounts have one too.
+#
+# Schema: see generic.toml.
+
+schema = 1
+name = "containers"
+description = "generic + container runtimes (Docker, containerd, Podman, k3s) and containerised processes"
+extends = "generic"
+
+[[role]]
+role = "CONTAINER_RUNTIME"
+comm = ["dockerd", "containerd", "containerd-shim", "docker-proxy", "docker-init", "runc", "crun",
+        "podman", "conmon", "nvidia-containe", "nvidia-ctk", "k3s", "k3s-server", "k3s-agent",
+        "kubelet", "crio"]
+
+[[role]]
+role = "CONTAINER_PROCESS"
+ancestor_comm = ["containerd-shim", "conmon"]

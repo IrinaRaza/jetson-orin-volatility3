@@ -1,0 +1,25 @@
+# Never commit memory images, plugin outputs or anything recovered from an image.
+# Put all outputs under work/ (ignored) or outside the repository.
+work/
+out/
+*.lime
+*.raw
+*.mem
+*.vmem
+*.dmp
+*.core
+*.vmsn
+*.vmss
+*.private*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/

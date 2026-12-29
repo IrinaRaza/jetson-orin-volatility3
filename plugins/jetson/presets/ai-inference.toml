@@ -1,0 +1,62 @@
+# ai-inference: local LLM inference stacks (llama.cpp, Ollama, Open WebUI, Firefox front end).
+#
+# Reproduces the v1 plugins exactly: model files (*.gguf) are FILE_MATCH / TARGET_FILE_MATCH,
+# CUDA host buffers are dma-bufs >= 16 MiB, and the process roles are those of v1.  This is the
+# preset under which the plugins were validated against the page-attribution study's pagemap
+# ground truth (docs/validation.md).  It does not extend
+# "generic": other services keep role "-" (shown with --all).
+#
+# Schema: see generic.toml.  Roles are tried in file order; the first match wins.
+
+schema = 1
+name = "ai-inference"
+description = "LLM runtimes, web UI, browser front end; GGUF model files"
+
+[thresholds]
+cuda_host_min_bytes = 16777216   # pinned CUDA_Host buffer (cudaMallocHost) of llama.cpp
+
+[file_match]
+suffix = [".gguf"]               # llama.cpp / Ollama model weights mapped from the page cache
+
+[[role]]
+role = "LLM_RUNTIME"
+comm = ["llama-server", "llama-cli", "ollama"]
+
+[[role]]
+role = "TEST_ALLOCATOR"          # bare cudaMallocHost test program of the page-attribution study
+comm = ["e04-hostalloc"]
+
+[[role]]
+role = "WEBUI_BACKEND"
+comm = ["uvicorn", "open-webui"]
+
+[[role]]
+role = "BROWSER"
+comm = ["firefox", "firefox-bin", "Web Content", "Isolated Web Co", "WebExtensions", "Privileged Cont",
+        "Isolated Servic", "RDD Process", "Socket Process", "Utility Process", "GPU Process"]
+
+[[role]]
+role = "AUTOMATION"
+comm = ["geckodriver"]
+
+[[role]]
+role = "REMOTE_ACCESS"
+comm = ["sshd"]
+
+[[role]]
+role = "CONTAINER_RUNTIME"
+comm = ["dockerd", "containerd", "containerd-shim", "docker-proxy"]
+
+[[role]]
+role = "WEBUI_BACKEND"           # Open WebUI's Python/uvicorn backend (argv is matched, never printed)
+comm_prefix = ["python"]
+cmdline = ["open_webui", "open-webui", "uvicorn"]
+
+[[role]]
+role = "PYTHON_CONTAINER"        # any other Python process outside the host mount namespace
+comm_prefix = ["python"]
+mount_ns = "foreign"
+
+[[role]]
+role = "LLM_RUNTIME"             # Ollama runner subprocesses
+comm_prefix = ["ollama"]

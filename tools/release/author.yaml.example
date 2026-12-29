@@ -1,0 +1,9 @@
+# Copy to ~/.config/jetson-volatility/author.yaml (chmod 600) and fill in.
+AUTHOR_NAME: "<given> <family>"
+AUTHOR_GIVEN: "<given>"
+AUTHOR_FAMILY: "<family>"
+AUTHOR_CITE: "<Family>, <G>."
+AUTHOR_EMAIL: "<e-mail>"
+AFFILIATION: "<centre>, <university>"
+AFFILIATION_CITE: "<university>, <centre>"
+GH_OWNER: "<public account>"

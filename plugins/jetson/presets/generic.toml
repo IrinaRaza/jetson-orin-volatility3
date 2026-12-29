@@ -1,0 +1,101 @@
+# generic: default rule set of the jetson plugins (used when no --preset is given).
+#
+# ---------------------------------------------------------------- rules-file schema (version 1)
+# Every key is optional; unknown keys are an error (to catch typos).
+#
+#   schema      = 1                    format version
+#   name        = "..."                shown in logs
+#   description = "..."
+#   extends     = "<preset>"           built-in presets only: start from another preset
+#   mode        = "extend"|"replace"   user files only (--rules FILE): "extend" (default) layers the
+#                                      file on top of --preset; "replace" ignores the preset
+#
+#   [thresholds]
+#   cuda_host_min_bytes = 16777216     a dma-buf VMA at least this big is a pinned CUDA host buffer
+#                                      (kind CUDA_HOST, owner class TARGET_CUDA_HOST); smaller dma-bufs
+#                                      are DMABUF_SMALL / TARGET_DRIVER.  Default 16 MiB.
+#
+#   [file_match]                       patterns on the VMA path as /proc/<pid>/maps prints it; a
+#   suffix = [".gguf"]                 matching file mapping is kind FILE_MATCH, owner class
+#   prefix = ["/models/"]              TARGET_FILE_MATCH.  Any pattern may match.  Anonymous memory
+#   glob   = ["/opt/*/weights/*"]      and [bracketed] names never match.  glob = fnmatch (case-
+#   regex  = ['\.(onnx|engine)$']      sensitive, "*" also crosses "/"); regex = Python re.search.
+#                                      dma-buf and NVIDIA driver mappings are classified first.
+#
+#   [[role]]                           process roles (parsed and validated); first match wins, in file
+#   role          = "UPPER_CASE_NAME"  order.  A rule matches when every condition it gives matches:
+#   comm          = ["name", ...]      exact task name (15 characters at most: the kernel truncates)
+#   comm_prefix   = ["prefix", ...]    task name prefix (comm and comm_prefix: either may match)
+#   exe           = ["/usr/bin/*"]     glob on the executable path (mm->exe_file)
+#   cmdline       = ["substring", ...] substring of the argv bytes (read only for this test, never printed)
+#   mount_ns      = "host"|"foreign"   mount namespace relative to PID 1
+#   ancestor_comm = ["name", ...]      exact task name of any ancestor
+#
+# Extending: in a user file (mode "extend"), thresholds given replace the preset's, file_match
+# patterns are added, and the file's [[role]] rules are tried before the preset's.
+# ----------------------------------------------------------------------------------------------
+#
+# This preset: no file-match pattern; roles for common Jetson software.  Order matters.
+
+schema = 1
+name = "generic"
+description = "Common Jetson services: inference servers, camera/video, containers, remote access, desktop, acquisition, system"
+
+[thresholds]
+cuda_host_min_bytes = 16777216
+
+[file_match]
+# none: no file mapping is treated as workload data
+
+[[role]]
+role = "ACQUISITION"
+comm_prefix = ["lemon"]
+comm = ["avml"]
+
+[[role]]
+role = "ACQUISITION"
+comm = ["insmod", "modprobe"]
+cmdline = ["lime"]
+
+[[role]]
+role = "INFERENCE_SERVER"
+comm = ["llama-server", "llama-cli", "ollama", "tritonserver", "trtexec"]
+comm_prefix = ["ollama"]
+
+[[role]]
+role = "INFERENCE_SERVER"
+comm_prefix = ["python"]
+cmdline = ["vllm", "llama_cpp.server", "nano_llm", "tritonserver"]
+
+[[role]]
+role = "CAMERA_VIDEO"
+comm = ["nvargus-daemon", "gst-launch-1.0", "nvgstcapture-1.", "v4l2-ctl"]
+comm_prefix = ["deepstream"]
+
+[[role]]
+role = "CONTAINER_RUNTIME"
+comm = ["dockerd", "containerd", "containerd-shim", "docker-proxy", "runc", "podman", "conmon", "crun"]
+
+[[role]]
+role = "REMOTE_ACCESS"
+comm = ["sshd", "sshd-session", "tailscaled", "x11vnc", "xrdp", "xrdp-sesman"]
+comm_prefix = ["deskflow"]
+
+[[role]]
+role = "BROWSER"
+comm = ["firefox", "firefox-bin", "Web Content", "Isolated Web Co", "WebExtensions", "Privileged Cont",
+        "Isolated Servic", "RDD Process", "Socket Process", "Utility Process", "GPU Process",
+        "chrome", "chromium", "chromium-browse"]
+
+[[role]]
+role = "DESKTOP"
+comm = ["Xorg", "Xwayland", "gnome-shell", "gdm3", "gjs", "mutter-x11-fram", "pipewire", "pipewire-pulse",
+        "wireplumber", "dbus-run-sessio"]
+comm_prefix = ["gsd-", "gdm-", "gnome-", "ibus-", "xdg-", "at-spi"]
+
+[[role]]
+role = "SYSTEM"
+comm_prefix = ["systemd", "nv"]
+comm = ["dbus-daemon", "NetworkManager", "ModemManager", "wpa_supplicant", "rsyslogd", "cron", "avahi-daemon",
+        "polkitd", "udisksd", "upowerd", "snapd", "accounts-daemon", "bluetoothd", "agetty", "auditd",
+        "haveged", "kerneloops", "rtkit-daemon", "colord", "seatd", "tee-supplicant", "fwupd"]

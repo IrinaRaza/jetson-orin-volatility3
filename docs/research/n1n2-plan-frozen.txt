@@ -1,0 +1,2 @@
+2026-11-03T09:00:01Z
+7a83eeb0dbfb2e36f5df223c5f214c7716ec5b543ae5658405dec80ac6428846  docs/research/n1n2-plan.md
