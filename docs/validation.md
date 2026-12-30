@@ -1,7 +1,7 @@
 # Validation
 
 This document records how the plugins were validated, the pre-specified criteria, and the
-results. **Pre-specified** means written and committed to the author's git repository before any
+results. **Pre-specified** means written and committed to the authors' git repository before any
 validation data were examined; the commit timestamps are the only record (there is no external
 registry), and no check was blinded. A plugin is **validated** when its pre-specified criteria
 passed on every image named in the plan (evidence vocabulary:
@@ -71,7 +71,7 @@ of the tree): nine are byte-identical, and seven differ only in comments and doc
 3.0.1 then changed the code of four modules: `dmabufs.py`, `files.py`, `kcheck/kernel.py` and
 `kcheck/status.py` (see [CHANGELOG.md](../CHANGELOG.md)). The six-image runs of `jetson.dmabufs`,
 `jetson.files` and `jetson.integrity` below predate these changes and were not repeated as a whole.
-Releases 3.0.2 and 3.0.3 change documentation only. The three 2.0.0 work streams (sections 2, 3 and 4–6) were developed
+Releases 3.0.2 to 3.0.4 change documentation only. The three 2.0.0 work streams (sections 2, 3 and 4–6) were developed
 in parallel and merged into the release candidate afterwards, so two shared modules differ from what
 some runs used: `plugins/jetson/linux_compat.py` gained the three AArch64 fixes of section 4 after
 the regression and integrity runs, and `plugins/jetson/vmainfo.py` gained the rule-set plumbing of
@@ -380,7 +380,7 @@ The plugin code is unchanged between the development runs and the freeze.
 **These controls are synthetic.** Each control raised an ALERT on exactly the changed item, and no
 other item raised an ALERT (listed side effects: P3 and P5 below). They show that the detection
 logic reports a changed pointer or list; they are not evidence that a real implant would be
-detected. The controls were defined by the author of the rules they test, on one image, and no
+detected. The controls were defined by the authors of the rules they test, on one image, and no
 evasion technique was tried. A real rootkit can also hide from the views used here, patch code
 (inline hooks, which the suite does not hash), restore pointers after use, or tamper with the
 structures these checks read.
@@ -636,7 +636,7 @@ Reference counts and the owner table come from different moments of a non-atomic
   devices, kernels or workloads. No capture with full GPU offload was validated.
 * The validation cannot be re-run outside the lab: images, ground-truth snapshots and comparison
   harnesses are not published.
-* Pre-specification rests on commit timestamps in the author's repository; no external registry,
+* Pre-specification rests on commit timestamps in the authors' repository; no external registry,
   no blinding.
 * Only recovered pages of packaged files were compared with reference bytes (about 7 % of the
   recovered pages on the test-buffer image).

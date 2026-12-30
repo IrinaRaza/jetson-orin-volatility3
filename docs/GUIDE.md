@@ -1,7 +1,7 @@
 # Step-by-step guide: memory forensics of NVIDIA Jetson Orin Nano images with Volatility 3
 
 This guide shows how to analyse a RAM image of an NVIDIA Jetson Orin Nano with Volatility 3 and
-this repository (version 3.0.3). It is written for forensic analysts who may be new to Volatility,
+this repository (version 3.0.4). It is written for forensic analysts who may be new to Volatility,
 to the Jetson, or to both. Every step follows the same pattern:
 
 1. **Command**: what to type, ready to copy.
@@ -128,8 +128,8 @@ plugins used 0.5–1.2 GB of RAM in the validation runs on a workstation with 7.
 **Command**
 
 ```sh
-unzip jetson-orin-volatility3-3.0.3.zip
-cd jetson-orin-volatility3-3.0.3
+unzip jetson-orin-volatility3-3.0.4.zip
+cd jetson-orin-volatility3-3.0.4
 python3 -m venv .venv                 # the system Python creates the environment
 .venv/bin/pip install volatility3==2.28.2 pytest
 .venv/bin/pip install Pillow          # optional: only the standard framebuffer plugin needs it (step 7.6)

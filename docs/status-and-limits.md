@@ -54,10 +54,10 @@ number: [docs/validation.md](validation.md).
   `validation/check_sample.py`; [SAMPLE-VALIDATION.md](SAMPLE-VALIDATION.md) explains each check.
   The unit tests use synthetic data only.
 * **Synthetic controls only.** The integrity checks were tested with synthetic changes on one
-  image, made by the author of the rules, without evasion techniques; no real implant was tested.
+  image, made by the authors of the rules, without evasion techniques; no real implant was tested.
   They classify pointers; they do not compare kernel or module code with its files. A clean result
   does not prove the absence of tampering.
-* **Pre-specification.** Criteria were committed to the author's git repository before the data
+* **Pre-specification.** Criteria were committed to the authors' git repository before the data
   were examined; the commit timestamps are the only record (no external registry), and no check
   was blinded.
 * **Platform.** 4 KiB granule and 39/48-bit VA only; no 16/64 KiB granules, no 52-bit VA/PA, no

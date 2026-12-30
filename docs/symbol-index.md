@@ -47,7 +47,7 @@ Volatility cannot resolve relative locations, so the committed `symbols/banners.
 with the URL of the `symbols/` tree of a tagged release on GitHub. In the release
 archive `<GH_OWNER>` stands for the account that hosts the repository, and the URL resolves once the
 tag `v3.0.1` is published there. Without that tag, use the local tables with `-s symbols`, as the
-README shows. The tables are the same in releases 3.0.1, 3.0.2 and 3.0.3, and the index keeps the
+README shows. The tables are the same in releases 3.0.1 to 3.0.4, and the index keeps the
 tag `v3.0.1`.
 
 ```sh

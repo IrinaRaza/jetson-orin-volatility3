@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report security problems privately, not in a public issue: e-mail the author at the address
+Please report security problems privately, not in a public issue: e-mail the authors at the address
 given in the contest submission. Describe the problem and how to reproduce it; we will reply as soon
 as we can.
 

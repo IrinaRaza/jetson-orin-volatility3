@@ -28,7 +28,7 @@ Linux version 6.8.12-1021-tegra (buildbrain@74e043fc-6c96-4a54-a660-50b30a72108d
 1. Set up from the release archive (Python 3.11 or later):
 
    ```sh
-   unzip jetson-orin-volatility3-3.0.3.zip && cd jetson-orin-volatility3-3.0.3
+   unzip jetson-orin-volatility3-3.0.4.zip && cd jetson-orin-volatility3-3.0.4
    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
    ```
 
@@ -110,11 +110,11 @@ flowchart TD
 | `tools/` | symbol and ISF builders, integrity positive controls, release export |
 | `validation/` | scripts that compared plugin output with device ground truth, and the standard-plugin study tools ([docs/validation.md](docs/validation.md)) |
 | `tests/` | unit and end-to-end tests on synthetic data: `.venv/bin/pip install pytest && .venv/bin/python -m pytest -q tests` |
-| `docs/` | [step-by-step guide](docs/GUIDE.md), [plugins](docs/plugins.md), [rule sets](docs/presets.md), [status and limits](docs/status-and-limits.md), [validation](docs/validation.md), symbols ([build](docs/build-your-own-symbols.md), [index](docs/symbol-index.md), [from image](docs/symbols-from-image.md), [from debug info](docs/symbols-from-debuginfo.md)), [upstream notes](docs/upstream-notes.md), [other profiles](docs/survey.md), `research/` (study notes) |
+| `docs/` | [step-by-step guide](docs/GUIDE.md), [plugins](docs/plugins.md), [rule sets](docs/presets.md), [status and limits](docs/status-and-limits.md), [validation](docs/validation.md), [report details](docs/report-details.md), symbols ([build](docs/build-your-own-symbols.md), [index](docs/symbol-index.md), [from image](docs/symbols-from-image.md), [from debug info](docs/symbols-from-debuginfo.md)), [upstream notes](docs/upstream-notes.md), [other profiles](docs/survey.md), `research/` (study notes) |
 
 ## License
 
 Code: [Volatility Software License 1.0](LICENSE);
 `tools/isf/jetson_types.c` and the symbol tables are GPL-2.0-derived ([NOTICE](NOTICE)).
-Author: the author of the contest submission. [Contributing](CONTRIBUTING.md) · [Security and evidence
+Authors: the authors of the contest submission. [Contributing](CONTRIBUTING.md) · [Security and evidence
 handling](SECURITY.md)

@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [3.0.4] - 2026-12-30
+
+Documentation only: eight text files changed and one was added. Every other file is byte-identical
+to 3.0.3, among them all plugins, tools, tests, validation scripts and symbol tables.
+
+- Changed: `NOTICE`, `README.md`, `SECURITY.md`, `docs/status-and-limits.md` and
+  `docs/validation.md` name the authors of the contest submission as the authors of the software.
+- Added: `docs/report-details.md`, the implementation and validation details that the contest report
+  summarises.
+- Changed: version and archive name in the README, the guide, `docs/validation.md` and
+  `docs/symbol-index.md`.
+
 ## [3.0.3] - 2026-12-30
 
 Documentation only: seven Markdown files changed. Every other file is byte-identical to 3.0.2,
